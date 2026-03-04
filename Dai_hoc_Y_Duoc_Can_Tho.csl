@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0">
+  <info>
+    <title>Dai hoc Y Duoc Can Tho (Custom)</title>
+    <id>http://www.zotero.org/styles/dhy-d-can-tho-custom</id>
+    <link href="http://www.zotero.org/styles/dhy-d-can-tho-custom" rel="self"/>
+    <author>
+      <name>Custom Generated</name>
+    </author>
+    <category citation-format="author-date"/>
+    <updated>2026-03-03T00:00:00+00:00</updated>
+  </info>
+
+  <locale xml:lang="vi">
+    <terms>
+      <term name="and">và</term>
+      <term name="page">tr.</term>
+    </terms>
+  </locale>
+
+  <macro name="author">
+    <names variable="author">
+      <name delimiter=", " and="text"/>
+    </names>
+  </macro>
+
+  <macro name="issued">
+    <date variable="issued">
+      <date-part name="year"/>
+    </date>
+  </macro>
+
+  <macro name="title-book">
+    <text variable="title" font-style="italic"/>
+  </macro>
+
+  <macro name="title-article">
+    <group>
+      <text value="&quot;"/>
+      <text variable="title"/>
+      <text value="&quot;"/>
+    </group>
+  </macro>
+
+  <macro name="container-title">
+    <text variable="container-title" font-style="italic"/>
+  </macro>
+
+  <macro name="publisher">
+    <group delimiter=", ">
+      <text variable="publisher"/>
+      <text variable="publisher-place"/>
+    </group>
+  </macro>
+
+  <macro name="pages">
+    <text variable="page" prefix="tr. "/>
+  </macro>
+
+  <bibliography hanging-indent="true" entry-spacing="0" line-spacing="1">
+    <sort>
+      <key macro="author"/>
+      <key macro="issued"/>
+    </sort>
+
+    <layout suffix=".">
+      <choose>
+        <if type="book thesis report" match="any">
+          <group delimiter=", ">
+            <text macro="author"/>
+            <group>
+              <text value="("/>
+              <text macro="issued"/>
+              <text value=")"/>
+            </group>
+            <text macro="title-book"/>
+            <text macro="publisher"/>
+            <text macro="pages"/>
+          </group>
+        </if>
+
+        <else-if type="article-journal chapter" match="any">
+          <group delimiter=", ">
+            <text macro="author"/>
+            <group>
+              <text value="("/>
+              <text macro="issued"/>
+              <text value=")"/>
+            </group>
+            <text macro="title-article"/>
+            <text macro="container-title"/>
+            <text variable="volume"/>
+            <group>
+              <text value="("/>
+              <text variable="issue"/>
+              <text value=")"/>
+            </group>
+            <text macro="pages"/>
+          </group>
+        </else-if>
+
+        <else>
+          <group delimiter=", ">
+            <text macro="author"/>
+            <group>
+              <text value="("/>
+              <text macro="issued"/>
+              <text value=")"/>
+            </group>
+            <text variable="title"/>
+            <text macro="publisher"/>
+          </group>
+        </else>
+      </choose>
+    </layout>
+  </bibliography>
+</style>
